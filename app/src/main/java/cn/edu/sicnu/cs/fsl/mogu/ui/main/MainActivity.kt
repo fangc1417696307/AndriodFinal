@@ -3,6 +3,9 @@ package cn.edu.sicnu.cs.fsl.mogu.ui.main
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.commit
 import cn.edu.sicnu.cs.fsl.mogu.R
@@ -26,6 +29,26 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // targetSdk 37 在 Android 15+ 会强制 edge-to-edge，内容直接画到状态栏和手势条下面。
+        // 这里把系统栏尺寸转成内边距：正文让出状态栏，底部导航让出手势条，
+        // 导航栏自身的背景仍会铺满到底，不会露出下面一条空隙。
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
+            )
+            binding.fragmentContainer.updatePadding(
+                left = bars.left,
+                top = bars.top,
+                right = bars.right,
+            )
+            binding.bottomNav.updatePadding(
+                left = bars.left,
+                right = bars.right,
+                bottom = bars.bottom,
+            )
+            insets
+        }
 
         binding.bottomNav.setOnItemSelectedListener { item ->
             showTab(item.itemId)
