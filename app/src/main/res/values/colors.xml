@@ -16,4 +16,8 @@
     <color name="mogu_text_secondary">#FF6B726C</color>
     <color name="mogu_divider">#FFE3E7E2</color>
     <color name="mogu_placeholder">#FFEDEFEC</color>
+
+    <!-- 底部导航选中胶囊。默认用 colorSecondaryContainer(#E8F5E9)，
+         而导航栏本身被 M3 仰角染色成 #EDF4EE，两者几乎同色，胶囊看不出来。 -->
+    <color name="mogu_nav_indicator">#FFCBE7CF</color>
 </resources>

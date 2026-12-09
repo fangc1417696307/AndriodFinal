@@ -29,4 +29,10 @@
     </style>
 
     <style name="Theme.Mogu" parent="Base.Theme.Mogu" />
+
+    <!-- 选中胶囊单独定色：M3 默认取 colorSecondaryContainer，
+         与导航栏的仰角染色几乎同色，浅色下基本看不见。 -->
+    <style name="Mogu.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/mogu_nav_indicator</item>
+    </style>
 </resources>

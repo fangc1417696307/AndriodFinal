@@ -19,4 +19,6 @@
     <color name="mogu_text_secondary">#FF9BA69B</color>
     <color name="mogu_divider">#FF2C342C</color>
     <color name="mogu_placeholder">#FF232A24</color>
+
+    <color name="mogu_nav_indicator">#FF2C4A34</color>
 </resources>
