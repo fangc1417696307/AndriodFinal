@@ -7,5 +7,7 @@
     <string name="local_edible">本地可食用菌</string>
     <string name="local_toxic">本地有毒菌 · 避险</string>
     <string name="local_empty">该地区暂无收录品种</string>
+    <string name="local_empty_title">该地区暂无收录品种</string>
+    <string name="local_empty_desc">换个省份看看，或稍后联网同步最新图鉴</string>
     <string name="local_region_format">%1$s · %2$s</string>
 </resources>

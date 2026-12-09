@@ -13,20 +13,17 @@
         android:padding="16dp">
 
         <TextView
+            style="@style/Mogu.Text.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/identify_title"
-            android:textColor="@color/mogu_text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:text="@string/identify_title" />
 
         <TextView
+            style="@style/Mogu.Text.ScreenSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="@string/identify_subtitle"
-            android:textColor="@color/mogu_text_secondary"
-            android:textSize="13sp" />
+            android:text="@string/identify_subtitle" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/guestBanner"
@@ -35,7 +32,7 @@
             android:layout_marginTop="12dp"
             android:visibility="gone"
             app:cardBackgroundColor="@color/mogu_green_light"
-            app:cardCornerRadius="14dp"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp">
 
             <LinearLayout
@@ -68,10 +65,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/mogu_divider"
-            app:strokeWidth="1dp">
+            style="@style/Mogu.Card">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -153,10 +147,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:visibility="gone"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/mogu_divider"
-            app:strokeWidth="1dp">
+            style="@style/Mogu.Card">
 
             <LinearLayout
                 android:layout_width="match_parent"

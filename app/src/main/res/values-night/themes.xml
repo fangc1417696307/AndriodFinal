@@ -1,7 +1,24 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- 夜间主题：必须把浅色主题的属性整套重新声明一遍。
+         原来的空样式只继承 Material3 默认值，导致夜间主色退回 Material 默认紫，
+         且 windowLightStatusBar 仍为 true（深色背景下状态栏图标看不见）。 -->
     <style name="Base.Theme.Mogu" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/mogu_green</item>
+        <!-- 夜间主色变浅，配白字会糊，这里改成深墨绿 -->
+        <item name="colorOnPrimary">#FF0C2010</item>
+        <item name="colorPrimaryContainer">@color/mogu_green_light</item>
+        <item name="colorOnPrimaryContainer">@color/mogu_green_dark</item>
+        <item name="colorSecondary">@color/mogu_amber</item>
+        <item name="colorOnSecondary">#FF20180A</item>
+        <item name="colorSecondaryContainer">#FF2C4A34</item>
+        <item name="colorOnSecondaryContainer">@color/mogu_green_dark</item>
+        <item name="colorSurface">@color/mogu_surface</item>
+        <item name="colorOnSurface">@color/mogu_text_primary</item>
+        <item name="android:colorBackground">@color/mogu_bg</item>
+        <item name="android:statusBarColor">@color/mogu_bg</item>
+        <item name="android:navigationBarColor">@color/mogu_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 </resources>

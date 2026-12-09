@@ -13,12 +13,10 @@
         android:padding="16dp">
 
         <TextView
+            style="@style/Mogu.Text.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/profile_title"
-            android:textColor="@color/mogu_text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:text="@string/profile_title" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/guestCard"
@@ -26,10 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:visibility="gone"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/mogu_divider"
-            app:strokeWidth="1dp">
+            style="@style/Mogu.Card">
 
             <LinearLayout
                 android:layout_width="match_parent"

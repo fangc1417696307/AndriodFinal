@@ -15,7 +15,9 @@ class MoguApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        // 跟随系统深色模式。原先是硬编码 MODE_NIGHT_NO，
+        // 导致 values-night 里的配色永远不会被加载（暗色一直是坏的）。
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         ServiceLocator.init(this)
         // 先用内置种子保证离线可用，再在后台从服务器同步最新图鉴。
         runCatching {

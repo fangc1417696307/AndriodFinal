@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 夜间色板：布局里写的是 @color/mogu_*，这里覆盖同名色值即可整体切暗，
+     不需要改任何 layout 或 Kotlin（这也是本轮暗色修复零改动风险的原因）。 -->
+<resources>
+    <!-- 品牌绿在深色下提亮，否则 #2E7D32 放在 #101410 上几乎看不见 -->
+    <color name="mogu_green">#FF8BD79A</color>
+    <color name="mogu_green_dark">#FFC6E8CC</color>
+    <color name="mogu_green_light">#FF1E2E22</color>
+
+    <color name="mogu_amber">#FFFFC857</color>
+    <color name="mogu_amber_light">#FF33280F</color>
+
+    <color name="mogu_red">#FFFFB4AB</color>
+    <color name="mogu_red_light">#FF3A1D1B</color>
+
+    <color name="mogu_bg">#FF101410</color>
+    <color name="mogu_surface">#FF1A1F1A</color>
+    <color name="mogu_text_primary">#FFE4EAE2</color>
+    <color name="mogu_text_secondary">#FF9BA69B</color>
+    <color name="mogu_divider">#FF2C342C</color>
+    <color name="mogu_placeholder">#FF232A24</color>
+
+    <color name="mogu_nav_indicator">#FF2C4A34</color>
+</resources>

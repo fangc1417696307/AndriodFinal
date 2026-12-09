@@ -2,6 +2,8 @@
     <string name="records_title">我的识别记录</string>
     <string name="records_subtitle">收藏、回看每一次识别结果</string>
     <string name="records_empty">还没有识别记录，去识别一张吧</string>
+    <string name="records_empty_title">还没有识别记录</string>
+    <string name="records_empty_desc">识别一张照片后，结果会自动保存在这里</string>
     <string name="records_favorite">收藏</string>
     <string name="records_unfavorite">取消收藏</string>
     <string name="records_delete_title">删除记录</string>

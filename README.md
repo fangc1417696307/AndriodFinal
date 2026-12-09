@@ -82,6 +82,13 @@ netsh advfirewall firewall add rule name="Mogu Dev 3000" dir=in action=allow pro
 
 ## 编译安装 App
 
+> `local.properties` 记录的是**本机** SDK 路径，已从版本库移除（`.gitignore` 里也有）。
+> 新克隆下来后：
+> - 用 Android Studio 打开项目，它会自动生成该文件；或
+> - 手动在项目根目录创建，写入 `sdk.dir=<你的 Android SDK 路径>`（Windows 注意反斜杠转义，如 `C\:\\Android\\Sdk`）。
+>
+> 命令行构建还需要 JDK 17 以上（Android Studio 自带的 JBR 即可）。
+
 ```bash
 ./gradlew :app:assembleDebug
 # 产物：app/build/outputs/apk/debug/app-debug.apk

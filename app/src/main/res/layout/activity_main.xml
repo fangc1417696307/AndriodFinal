@@ -18,7 +18,7 @@
         android:layout_height="wrap_content"
         android:background="@color/mogu_surface"
         android:elevation="8dp"
-        app:itemActiveIndicatorStyle="@style/Widget.Material3.BottomNavigationView.ActiveIndicator"
+        app:itemActiveIndicatorStyle="@style/Mogu.BottomNav.ActiveIndicator"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/menu_bottom_nav" />
 </LinearLayout>

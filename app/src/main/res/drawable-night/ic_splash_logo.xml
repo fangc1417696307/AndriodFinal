@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 夜间闪屏：启动背景是深色 (#101410)，品牌绿直接放在上面对比不足，
+     这里换成提亮过的绿，保证深色模式下也能看清。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF6BAF70"
+        android:pathData="M47,58L61,58C61.7,70 62.5,76 62.5,78.6C62.5,81.6 59,81.6 54,81.6C49,81.6 45.5,81.6 45.5,78.6C45.5,76 46.3,70 47,58Z" />
+    <path
+        android:fillColor="#FFA5DDB0"
+        android:pathData="M26,58C26,36.5 38,26 54,26C70,26 82,36.5 82,58L26,58Z" />
+</vector>
