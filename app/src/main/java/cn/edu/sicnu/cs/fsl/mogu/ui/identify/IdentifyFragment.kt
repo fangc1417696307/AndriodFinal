@@ -115,7 +115,6 @@ class IdentifyFragment : Fragment() {
                         if (result.recordId != shownRecordId) {
                             shownRecordId = result.recordId
                             renderResult(result)
-                            result.fallbackReason?.let { toast(it) }
                         }
                     }
                     state.error?.let { message ->
@@ -196,14 +195,38 @@ class IdentifyFragment : Fragment() {
 
     private fun renderResult(result: IdentifyResult) {
         binding.cardResult.isVisible = true
+        val unrecognized = result.predictedName == "未识别"
         binding.tvResultName.text = result.predictedName
         Labels.applyEdibleTag(binding.tvResultTag, result.edibleType)
-        binding.tvResultConfidence.text =
+        binding.tvResultConfidence.text = if (unrecognized) {
+            getString(R.string.identify_unrecognized_hint)
+        } else {
             getString(R.string.identify_confidence) + "：" +
                 "${Labels.confidencePercent(result.confidence)}%"
+        }
         binding.tvResultSource.text = "识别来源：" +
             if (result.source == "deepseek") getString(R.string.identify_source_deepseek)
             else getString(R.string.identify_source_mock)
+
+        val warnings = buildList {
+            result.fallbackReason?.takeIf { it.isNotBlank() }?.let(::add)
+            when (result.edibleType) {
+                2 -> add(getString(R.string.identify_toxic_warning))
+                3 -> add(getString(R.string.identify_unknown_warning))
+            }
+        }
+        binding.tvResultWarning.isVisible = warnings.isNotEmpty()
+        if (warnings.isNotEmpty()) {
+            binding.tvResultWarning.text = warnings.joinToString("\n")
+            binding.tvResultWarning.setBackgroundResource(
+                if (result.edibleType == 2 || result.edibleType == 3) {
+                    R.drawable.bg_tag_red
+                } else {
+                    R.drawable.bg_tag_amber
+                },
+            )
+        }
+
         PredictionBinder.render(binding.containerTop3, result.top3) { prediction ->
             prediction.mushroomId?.let { id ->
                 startActivity(
