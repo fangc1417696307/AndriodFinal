@@ -32,11 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/mogu_surface"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/mogu_divider"
-            app:strokeWidth="1dp">
+            style="@style/Mogu.Card.Tool">
 
             <LinearLayout
                 android:layout_width="match_parent"
