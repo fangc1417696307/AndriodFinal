@@ -3,5 +3,7 @@
     <string name="favorites_title">我的收藏</string>
     <string name="favorites_subtitle">在识别记录中点亮星标即可收藏</string>
     <string name="favorites_empty">还没有收藏的记录，去识别记录里点 ☆ 收藏吧</string>
+    <string name="favorites_empty_title">还没有收藏</string>
+    <string name="favorites_empty_desc">在识别记录里点亮星标，收藏的品种会出现在这里</string>
     <string name="favorites_removed">已取消收藏</string>
 </resources>
