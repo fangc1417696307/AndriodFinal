@@ -17,6 +17,7 @@ import cn.edu.sicnu.cs.fsl.mogu.databinding.DialogEditProfileBinding
 import cn.edu.sicnu.cs.fsl.mogu.databinding.FragmentProfileBinding
 import cn.edu.sicnu.cs.fsl.mogu.ui.auth.LoginActivity
 import cn.edu.sicnu.cs.fsl.mogu.ui.auth.RegisterActivity
+import cn.edu.sicnu.cs.fsl.mogu.ui.favorites.FavoritesActivity
 import cn.edu.sicnu.cs.fsl.mogu.ui.settings.SettingsActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +57,9 @@ class ProfileFragment : Fragment() {
             startActivity(Intent(requireContext(), SettingsActivity::class.java))
         }
         binding.btnEditProfile.setOnClickListener { showEditDialog() }
+        binding.btnFavorites.setOnClickListener {
+            startActivity(Intent(requireContext(), FavoritesActivity::class.java))
+        }
         binding.btnChangePassword.setOnClickListener { showPasswordDialog() }
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(requireContext(), SettingsActivity::class.java))

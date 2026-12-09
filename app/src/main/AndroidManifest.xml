@@ -49,6 +49,9 @@
             android:name=".ui.records.RecordDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.favorites.FavoritesActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.feedback.FeedbackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
