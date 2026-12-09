@@ -3,6 +3,7 @@ package cn.edu.sicnu.cs.fsl.mogu.ui.main
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.commit
 import cn.edu.sicnu.cs.fsl.mogu.R
 import cn.edu.sicnu.cs.fsl.mogu.ServiceLocator
@@ -18,6 +19,10 @@ class MainActivity : AppCompatActivity() {
     private var currentTag: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // 必须在 super.onCreate() 之前调用：库会在此切回 postSplashScreenTheme，
+        // 并在首帧绘制完成后移除闪屏。这里不加 setKeepOnScreenCondition，
+        // 首页数据走 Room 本地缓存，首帧即可用，强行等待只会让启动看起来更慢。
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
