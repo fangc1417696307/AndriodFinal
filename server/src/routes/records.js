@@ -1,11 +1,27 @@
 import { Router } from 'express';
+import multer from 'multer';
 import { db } from '../db.js';
 import { authRequired } from '../auth.js';
-import { mapRecord } from '../identify.js';
+import { getRecord, mapRecord, saveRecordImage } from '../identify.js';
 
 const router = Router();
 
 router.use(authRequired('user'));
+
+const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, cb) => {
+    if (!ALLOWED_MIME.has(file.mimetype)) {
+      return cb(new Error('仅支持 jpg/png/webp 图片'));
+    }
+    cb(null, true);
+  },
+});
+
+const wrapAsync = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 function pageParams(query) {
   const page = Math.max(1, Number(query.page) || 1);
@@ -17,6 +33,54 @@ function toInt(value) {
   const number = Number(value);
   return Number.isInteger(number) ? number : null;
 }
+
+/** 导入升级前只存在手机里的旧记录（App 一次性上传，避免换机丢失）。 */
+router.post('/import', upload.single('file'), wrapAsync(async (req, res) => {
+  const predictedName = String(req.body?.predictedName ?? '').trim();
+  if (!predictedName) return res.status(400).json({ message: '缺少识别名称' });
+
+  const mushroomId = toInt(req.body?.mushroomId);
+  const edibleRaw = toInt(req.body?.edibleType);
+  const edibleType = [1, 2, 3].includes(edibleRaw) ? edibleRaw : 3;
+  const confidence = Math.min(1, Math.max(0, Number(req.body?.confidence) || 0));
+  const favorite = toInt(req.body?.favorite) === 1 ? 1 : 0;
+  const identifyRaw = Number(req.body?.identifyTime);
+  const identifyTime = Number.isFinite(identifyRaw) && identifyRaw > 0
+    ? identifyRaw
+    : Date.now();
+  const source = req.body?.source === 'deepseek' ? 'deepseek' : 'mock';
+
+  let top3 = '[]';
+  try {
+    const parsed = JSON.parse(String(req.body?.top3 ?? '[]'));
+    if (Array.isArray(parsed)) top3 = JSON.stringify(parsed.slice(0, 3));
+  } catch {
+    // 旧记录的 top3 可能为空或格式异常，保留空数组
+  }
+
+  const imageUrl = req.file
+    ? saveRecordImage(req.file.buffer, req.file.originalname)
+    : null;
+
+  const result = db.prepare(`
+    INSERT INTO identify_record (
+      user_id, image_url, mushroom_id, predicted_name, edible_type, confidence,
+      top3, favorite, review_status, identify_time, source
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
+  `).run(
+    req.auth.userId,
+    imageUrl,
+    mushroomId,
+    predictedName,
+    edibleType,
+    confidence,
+    top3,
+    favorite,
+    identifyTime,
+    source,
+  );
+  res.json({ record: getRecord(result.lastInsertRowid) });
+}));
 
 /** 我的识别记录，支持收藏、可食性、品种、关键词、审核状态筛选。 */
 router.get('/', (req, res) => {

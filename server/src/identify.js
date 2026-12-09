@@ -242,7 +242,7 @@ function detectMime(ext) {
   return 'image/jpeg';
 }
 
-function saveRecordImage(buffer, originalname) {
+export function saveRecordImage(buffer, originalname) {
   const ext = detectExt(originalname);
   const filename = `record-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`;
   fs.writeFileSync(path.join(RECORD_IMAGE_DIR, filename), buffer);

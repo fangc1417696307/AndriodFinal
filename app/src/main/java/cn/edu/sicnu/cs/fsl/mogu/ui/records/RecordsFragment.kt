@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -59,6 +60,18 @@ class RecordsFragment : Fragment() {
         binding.btnGuestRecordsLogin.setOnClickListener {
             loginLauncher.launch(Intent(requireContext(), LoginActivity::class.java))
         }
+        binding.btnRefresh.setOnClickListener {
+            val userId = ServiceLocator.session.userId
+            if (userId <= 0) return@setOnClickListener
+            viewLifecycleOwner.lifecycleScope.launch {
+                val success = ServiceLocator.recordRepository.syncFromServer(userId)
+                Toast.makeText(
+                    requireContext(),
+                    if (success) R.string.records_sync_success else R.string.records_sync_failed,
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+        }
 
         binding.etSearch.doAfterTextChanged { text ->
             viewModel.setKeyword(text?.toString().orEmpty())
@@ -78,6 +91,7 @@ class RecordsFragment : Fragment() {
                     binding.guestPrompt.isVisible = !loggedIn
                     binding.rvRecords.isVisible = loggedIn
                     binding.filterBar.isVisible = loggedIn
+                    binding.btnRefresh.isVisible = loggedIn
                     if (!loggedIn) {
                         adapter.submitList(emptyList())
                         binding.tvEmpty.isVisible = false

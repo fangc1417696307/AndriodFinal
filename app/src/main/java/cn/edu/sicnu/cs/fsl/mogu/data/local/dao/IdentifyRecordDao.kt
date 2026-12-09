@@ -48,6 +48,13 @@ interface IdentifyRecordDao {
     @Query("SELECT * FROM identify_record WHERE remoteId = :remoteId LIMIT 1")
     suspend fun getByRemoteId(remoteId: Long): IdentifyRecordEntity?
 
+    /** 升级前只存在本机、尚未上传服务端的记录。 */
+    @Query(
+        "SELECT * FROM identify_record WHERE userId = :userId AND remoteId IS NULL " +
+            "ORDER BY identifyTime ASC",
+    )
+    suspend fun getUnsynced(userId: Long): List<IdentifyRecordEntity>
+
     @Insert
     suspend fun insert(record: IdentifyRecordEntity): Long
 
