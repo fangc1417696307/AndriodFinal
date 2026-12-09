@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 13 主题图标（themed icon）专用：必须是单色剪影，系统只取 alpha 通道重新着色。
+     注意它不能复用 ic_launcher_foreground——那层是双色（菌盖米白 + 菌柄浅绿），
+     主题化后会变成一块单色糊状图形。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M47,58L61,58C61.7,70 62.5,76 62.5,78.6C62.5,81.6 59,81.6 54,81.6C49,81.6 45.5,81.6 45.5,78.6C45.5,76 46.3,70 47,58Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M26,58C26,36.5 38,26 54,26C70,26 82,36.5 82,58L26,58Z" />
+</vector>
