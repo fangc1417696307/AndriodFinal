@@ -14,20 +14,17 @@
         android:paddingTop="16dp">
 
         <TextView
+            style="@style/Mogu.Text.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/records_title"
-            android:textColor="@color/mogu_text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:text="@string/records_title" />
 
         <TextView
+            style="@style/Mogu.Text.ScreenSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="@string/records_subtitle"
-            android:textColor="@color/mogu_text_secondary"
-            android:textSize="13sp" />
+            android:text="@string/records_subtitle" />
     </LinearLayout>
 
     <FrameLayout

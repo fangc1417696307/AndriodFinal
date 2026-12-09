@@ -14,20 +14,17 @@
         android:paddingTop="16dp">
 
         <TextView
+            style="@style/Mogu.Text.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/wiki_title"
-            android:textColor="@color/mogu_text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:text="@string/wiki_title" />
 
         <TextView
+            style="@style/Mogu.Text.ScreenSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="@string/wiki_subtitle"
-            android:textColor="@color/mogu_text_secondary"
-            android:textSize="13sp" />
+            android:text="@string/wiki_subtitle" />
 
         <!-- 搜索与筛选收进一张卡片：原来它们直接贴在页面背景上，
              视觉上更像「堆在一起」而不是一组工具区。 -->

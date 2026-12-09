@@ -13,20 +13,17 @@
         android:padding="16dp">
 
         <TextView
+            style="@style/Mogu.Text.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/local_title"
-            android:textColor="@color/mogu_text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:text="@string/local_title" />
 
         <TextView
+            style="@style/Mogu.Text.ScreenSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="@string/local_subtitle"
-            android:textColor="@color/mogu_text_secondary"
-            android:textSize="13sp" />
+            android:text="@string/local_subtitle" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRegion"
