@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import cn.edu.sicnu.cs.fsl.mogu.data.local.dao.CategoryDao
 import cn.edu.sicnu.cs.fsl.mogu.data.local.dao.FeedbackDao
 import cn.edu.sicnu.cs.fsl.mogu.data.local.dao.IdentifyRecordDao
@@ -32,7 +34,7 @@ import cn.edu.sicnu.cs.fsl.mogu.data.local.entity.UserEntity
         FeedbackEntity::class,
         SearchHistoryEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class MoguDatabase : RoomDatabase() {
@@ -46,6 +48,17 @@ abstract class MoguDatabase : RoomDatabase() {
     abstract fun searchHistoryDao(): SearchHistoryDao
 
     companion object {
+        /** v2 增加服务端记录 ID，保留本地识别记录不被清空。 */
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE identify_record ADD COLUMN remoteId INTEGER")
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS " +
+                        "`index_identify_record_remoteId` ON `identify_record` (`remoteId`)",
+                )
+            }
+        }
+
         @Volatile
         private var instance: MoguDatabase? = null
 
@@ -56,6 +69,7 @@ abstract class MoguDatabase : RoomDatabase() {
                     MoguDatabase::class.java,
                     "mogu.db",
                 )
+                    .addMigrations(MIGRATION_1_2)
                     .fallbackToDestructiveMigration()
                     .build()
                     .also { instance = it }

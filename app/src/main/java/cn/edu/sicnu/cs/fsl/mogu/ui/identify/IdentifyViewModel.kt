@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cn.edu.sicnu.cs.fsl.mogu.ServiceLocator
 import cn.edu.sicnu.cs.fsl.mogu.data.model.IdentifyResult
+import cn.edu.sicnu.cs.fsl.mogu.data.remote.MoguClient
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -35,7 +36,7 @@ class IdentifyViewModel : ViewModel() {
                 _state.update { it.copy(loading = false, result = result) }
             }.onFailure { error ->
                 _state.update {
-                    it.copy(loading = false, error = error.message ?: "识别失败，请稍后重试")
+                    it.copy(loading = false, error = MoguClient.errorMessage(error))
                 }
             }
         }

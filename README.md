@@ -15,6 +15,8 @@
 
 - 服务端 SQLite 是**唯一权威数据源**。
 - App 启动、进入图鉴页时拉取 `/api/sync` 并覆盖本地 Room；断网时继续使用本地缓存。
+- **识别在服务端完成**：App 只上传图片，后端调用 DeepSeek（或本地模拟）并把识别记录落库。
+  手机上不再保存 DeepSeek API Key，识别记录也会同步到服务端（Room 作为离线缓存）。
 - 登录、注册、改密、个人资料走后端；已在本机登录过的账号支持离线登录兜底（见文末常见问题）。
 
 ## 目录结构
@@ -55,6 +57,28 @@ npm run build     # 构建后由后端托管到 http://localhost:3000
 - 默认管理员：`admin / admin123`
 - 演示用户：`demo / 123456`
 - 控制台会打印手机访问地址，例如 `http://192.168.31.144:3000`
+
+### 配置服务端识别（可选）
+
+不配置 Key 时后端使用 `mock` 模拟识别，方便课程演示。要用 DeepSeek：
+
+```bat
+set DEEPSEEK_API_KEY=sk-你的Key
+set IDENTIFY_ENGINE=deepseek
+set DEEPSEEK_MODEL=deepseek-flash
+node src/index.js
+```
+
+| 环境变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `DEEPSEEK_API_KEY` | 空 | 配置后自动启用在线识别 |
+| `IDENTIFY_ENGINE` | 有 Key 为 `deepseek`，否则 `mock` | `deepseek` / `mock` |
+| `DEEPSEEK_MODEL` | `deepseek-flash` | 需要账号支持多模态 |
+| `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | OpenAI 兼容地址 |
+| `IDENTIFY_TIMEOUT_MS` | `60000` | 视觉推理超时 |
+| `MIN_EDIBLE_CONFIDENCE` | `0.6` | 可食结论的安全置信度阈值 |
+
+在线识别失败、Key 未配置或模型不可用时，后端会按**未识别**处理并保留记录，不会编造可食结论。
 
 ## 手机如何连接
 
@@ -123,11 +147,18 @@ App 的本地菌讯会按用户所选省份的大区匹配；地区管理页面�
 | POST | `/api/auth/change-password` | 修改密码 |
 | GET | `/api/sync` | App 全量拉取图鉴/分类/地区 |
 | POST | `/api/sync/view/{id}` | 图鉴浏览量 +1 |
+| POST | `/api/identify` | App 上传图片，服务端识别并生成记录 |
+| GET | `/api/records` | 我的识别记录（分页/筛选） |
+| GET | `/api/records/{id}` | 识别记录详情 |
+| PUT | `/api/records/{id}/favorite` | 收藏/取消收藏 |
+| DELETE | `/api/records/{id}` | 删除识别记录 |
 | POST | `/api/admin/login` | 管理员登录 |
 | GET/POST/PUT/DELETE | `/api/admin/users…` | 用户管理 |
 | GET/POST/PUT/DELETE | `/api/admin/mushrooms…` | 图鉴管理 |
 | GET/POST/PUT/DELETE | `/api/admin/categories…` | 分类管理 |
 | GET/POST/PUT/DELETE | `/api/admin/regions…` | 地区管理 |
+| GET | `/api/admin/records` | 识别记录列表（按用户/审核状态/关键词筛选） |
+| PUT | `/api/admin/records/{id}/review` | 审核记录（通过/驳回 + 备注） |
 | POST | `/api/admin/upload` | 上传封面图（jpg/png/webp ≤5MB） |
 
 后端冒烟测试：
@@ -167,7 +198,8 @@ Windows 防火墙是否放行 3000 端口。
 管理端上传的图片在 `server/uploads/`。
 
 **Q：App 离线还能用吗？**
-可以。App 启动时会把图鉴同步到本地，断网后仍能浏览图鉴、本地菌讯和识别记录。
+图鉴、本地菌讯和已缓存的识别记录可以离线查看；但**识别需要连接服务端**（后端调用 DeepSeek），
+离线时无法生成新的识别记录。
 
 登录也支持离线兜底：账号**在这台手机上成功登录过一次**之后，本机会保存一份密码哈希副本；
 服务器连不上时，用本地副本校验即可离线登录（演示账号 `demo` 首次启动就带有本地凭据）。
@@ -184,4 +216,5 @@ Windows 防火墙是否放行 3000 端口。
   - 首次启动前设置环境变量 `ADMIN_USERNAME`、`ADMIN_PASSWORD`；
   - 设置 `JWT_SECRET` 为足够长的随机字符串。
 - 密码使用 scrypt + 随机盐保存，服务端不保存明文。
+- DeepSeek API Key 只放在**服务端**环境变量，不进入 App，也不提交仓库。
 - `.env`、数据库和上传文件已加入 `.gitignore`，不会提交到仓库。

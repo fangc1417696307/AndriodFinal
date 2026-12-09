@@ -5,6 +5,7 @@ import multer from 'multer';
 import { db } from '../db.js';
 import { UPLOAD_DIR } from '../config.js';
 import { hashPassword, verifyPassword, signToken, authRequired } from '../auth.js';
+import { mapRecord } from '../identify.js';
 
 const router = Router();
 
@@ -479,6 +480,79 @@ router.delete('/regions/:code', wrap((req, res) => {
   // 图鉴关联的是大区（macro），删除省份本身不会破坏关联
   const result = db.prepare('DELETE FROM region WHERE code = ?').run(code);
   if (result.changes === 0) return res.status(404).json({ message: '地区不存在' });
+  res.json({ ok: true });
+}));
+
+// ---------------------------------------------------------------------------
+// 识别记录审核
+// ---------------------------------------------------------------------------
+router.get('/records', wrap((req, res) => {
+  const { page, size, offset } = pageParams(req.query);
+  const conditions = [];
+  const params = [];
+
+  const userId = Number(req.query.userId);
+  if (Number.isInteger(userId) && userId > 0) {
+    conditions.push('r.user_id = ?');
+    params.push(userId);
+  }
+  const reviewStatus = Number(req.query.reviewStatus);
+  if (reviewStatus === 0 || reviewStatus === 1 || reviewStatus === 2) {
+    conditions.push('r.review_status = ?');
+    params.push(reviewStatus);
+  }
+  const keyword = String(req.query.keyword ?? '').trim();
+  if (keyword) {
+    conditions.push('r.predicted_name LIKE ?');
+    params.push(`%${keyword}%`);
+  }
+
+  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+  const total = db.prepare(`
+    SELECT COUNT(*) AS c FROM identify_record r ${where}
+  `).get(...params).c;
+  const rows = db.prepare(`
+    SELECT r.*, u.username
+    FROM identify_record r
+    LEFT JOIN user u ON u.user_id = r.user_id
+    ${where}
+    ORDER BY r.identify_time DESC, r.record_id DESC
+    LIMIT ? OFFSET ?
+  `).all(...params, size, offset);
+
+  const items = rows.map((row) => ({
+    ...mapRecord(row),
+    username: row.username,
+  }));
+  res.json({ items, total, page, size });
+}));
+
+router.get('/records/:id', wrap((req, res) => {
+  const recordId = Number(req.params.id);
+  const row = db.prepare(`
+    SELECT r.*, u.username FROM identify_record r
+    LEFT JOIN user u ON u.user_id = r.user_id
+    WHERE r.record_id = ?
+  `).get(recordId);
+  if (!row) return res.status(404).json({ message: '记录不存在' });
+  res.json({ record: { ...mapRecord(row), username: row.username } });
+}));
+
+router.put('/records/:id/review', wrap((req, res) => {
+  const recordId = Number(req.params.id);
+  const reviewStatus = Number(req.body?.reviewStatus);
+  if (![0, 1, 2].includes(reviewStatus)) {
+    return res.status(400).json({ message: '审核状态只能是 0 待审核 / 1 通过 / 2 驳回' });
+  }
+  const reviewRemark = req.body?.reviewRemark == null
+    ? null
+    : String(req.body.reviewRemark).trim() || null;
+  const result = db.prepare(`
+    UPDATE identify_record
+    SET review_status = ?, review_remark = ?, reviewer_id = ?, review_time = ?
+    WHERE record_id = ?
+  `).run(reviewStatus, reviewRemark, req.auth.adminId, Date.now(), recordId);
+  if (result.changes === 0) return res.status(404).json({ message: '记录不存在' });
   res.json({ ok: true });
 }));
 

@@ -18,26 +18,10 @@ class SettingsActivity : AppCompatActivity() {
 
         val settings = ServiceLocator.settings
         binding.etServerUrl.setText(settings.serverUrl)
-        binding.etApiKey.setText(settings.apiKey)
-        binding.switchOnline.isChecked = settings.useOnline
-        updateSwitchText()
 
-        binding.switchOnline.setOnCheckedChangeListener { _, _ -> updateSwitchText() }
         binding.btnSave.setOnClickListener {
             settings.serverUrl = binding.etServerUrl.text?.toString().orEmpty()
-            settings.apiKey = binding.etApiKey.text?.toString().orEmpty()
-            settings.useOnline = binding.switchOnline.isChecked
             Toast.makeText(this, R.string.settings_saved, Toast.LENGTH_SHORT).show()
-            if (settings.useOnline && !settings.hasApiKey) {
-                Toast.makeText(this, R.string.settings_key_missing, Toast.LENGTH_LONG).show()
-            }
         }
-    }
-
-    private fun updateSwitchText() {
-        binding.switchOnline.text = getString(
-            if (binding.switchOnline.isChecked) R.string.settings_mode_online
-            else R.string.settings_mode_offline,
-        )
     }
 }

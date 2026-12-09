@@ -4,11 +4,13 @@ import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
 import multer from 'multer';
-import { PORT, UPLOAD_DIR, ADMIN_DIST } from './config.js';
+import { PORT, UPLOAD_DIR, ADMIN_DIST, IDENTIFY_ENGINE, DEEPSEEK_MODEL } from './config.js';
 import { seedIfNeeded } from './seed.js';
 import authRouter from './routes/auth.js';
 import syncRouter from './routes/sync.js';
 import adminRouter from './routes/admin.js';
+import identifyRouter from './routes/identify.js';
+import recordsRouter from './routes/records.js';
 
 seedIfNeeded();
 
@@ -20,6 +22,8 @@ app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d' }));
 app.use('/api/auth', authRouter);
 app.use('/api/sync', syncRouter);
 app.use('/api/admin', adminRouter);
+app.use('/api/identify', identifyRouter);
+app.use('/api/records', recordsRouter);
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, time: Date.now() });
@@ -67,6 +71,7 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log('Mogu 后端已启动');
   console.log(`  管理端：http://localhost:${PORT}/`);
   console.log('  管理员：admin / admin123（首次启动创建）');
+  console.log(`  识别引擎：${IDENTIFY_ENGINE}${IDENTIFY_ENGINE === 'deepseek' ? `（${DEEPSEEK_MODEL}）` : '（本地模拟，配置 DEEPSEEK_API_KEY 后自动启用在线识别）'}`);
   for (const ip of lanAddresses()) {
     console.log(`  手机访问：http://${ip}:${PORT}`);
   }
