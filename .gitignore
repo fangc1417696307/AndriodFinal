@@ -46,3 +46,12 @@ desktop.ini
 # ---------- 环境变量 ----------
 .env
 .env.*
+
+# ---------- 后端（Node / SQLite） ----------
+server/node_modules/
+server/data/
+server/uploads/
+
+# ---------- 管理端（Vue / Vite） ----------
+admin/node_modules/
+admin/dist/

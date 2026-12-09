@@ -120,11 +120,19 @@ class ProfileFragment : Fragment() {
                         return@setPositiveButton
                     }
                     viewLifecycleOwner.lifecycleScope.launch {
-                        withContext(Dispatchers.IO) {
+                        val result = withContext(Dispatchers.IO) {
                             ServiceLocator.authRepository.updateProfile(name, phone, user.avatar)
                         }
-                        Toast.makeText(requireContext(), R.string.profile_save_success, Toast.LENGTH_SHORT).show()
-                        loadUser()
+                        result.onSuccess {
+                            Toast.makeText(requireContext(), R.string.profile_save_success, Toast.LENGTH_SHORT).show()
+                            loadUser()
+                        }.onFailure {
+                            Toast.makeText(
+                                requireContext(),
+                                it.message ?: "保存失败",
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        }
                     }
                 }
                 .show()

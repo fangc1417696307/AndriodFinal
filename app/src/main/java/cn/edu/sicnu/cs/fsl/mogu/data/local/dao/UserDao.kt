@@ -2,6 +2,7 @@ package cn.edu.sicnu.cs.fsl.mogu.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import cn.edu.sicnu.cs.fsl.mogu.data.local.entity.UserEntity
 
@@ -16,7 +17,8 @@ interface UserDao {
     @Query("SELECT COUNT(*) FROM user")
     suspend fun count(): Int
 
-    @Insert
+    /** 用于保存/更新离线登录凭据，同名或同 id 时覆盖。 */
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(user: UserEntity): Long
 
     @Query("UPDATE user SET realName = :realName, phone = :phone, avatar = :avatar WHERE userId = :userId")

@@ -3,6 +3,7 @@ package cn.edu.sicnu.cs.fsl.mogu.util
 import android.widget.ImageView
 import com.bumptech.glide.Glide
 import cn.edu.sicnu.cs.fsl.mogu.R
+import cn.edu.sicnu.cs.fsl.mogu.ServiceLocator
 import java.io.File
 
 object ImageLoader {
@@ -17,6 +18,13 @@ object ImageLoader {
             path.isNullOrBlank() -> null
             path.startsWith("covers/") -> "file:///android_asset/$path"
             path.startsWith("http://") || path.startsWith("https://") -> path
+            // 管理端上传的封面，后端返回 /uploads/xxx.jpg 相对路径
+            path.startsWith("/uploads/") -> {
+                val base = cn.edu.sicnu.cs.fsl.mogu.data.remote.MoguClient
+                    .normalize(ServiceLocator.settings.serverUrl)
+                    .trimEnd('/')
+                "$base$path"
+            }
             else -> File(path)
         }
         Glide.with(view)

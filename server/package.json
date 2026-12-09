@@ -1,0 +1,21 @@
+{
+  "name": "mogu-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mogu 蘑菇图鉴 App 的后端与管理端接口",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2"
+  }
+}

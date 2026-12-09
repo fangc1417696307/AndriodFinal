@@ -58,6 +58,9 @@ interface MushroomDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<MushroomEntity>)
 
+    @Query("DELETE FROM mushroom")
+    suspend fun deleteAll()
+
     @Query("UPDATE mushroom SET viewCount = viewCount + 1 WHERE mushroomId = :id")
     suspend fun increaseViewCount(id: Int)
 }

@@ -13,4 +13,7 @@ interface MushroomRegionDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<MushroomRegionEntity>)
+
+    @Query("DELETE FROM mushroom_region")
+    suspend fun deleteAll()
 }
