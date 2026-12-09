@@ -7,10 +7,7 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="0dp"
-    app:strokeColor="@color/mogu_divider"
-    app:strokeWidth="1dp">
+    style="@style/Mogu.Card.Compact">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"

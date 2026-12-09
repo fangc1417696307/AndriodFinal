@@ -1,27 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 高频文本样式。之前 20 个 layout 各写各的 24sp/13sp/颜色值，
-         改一次要翻十几处；先统一样式名，后面调字号只改这里。 -->
+         改一次要翻十几处；先统一样式名，后面调字号只改这里。
 
-    <style name="Mogu.Text.ScreenTitle">
+         注意：样式名里的点会被 AAPT 当成隐式父样式（Mogu.Text.ScreenTitle
+         要求存在 Mogu.Text），所以每一条都显式写 parent，避免链接时报
+         "resource style/Mogu.Text not found"。 -->
+
+    <style name="Mogu.Text.ScreenTitle" parent="">
         <item name="android:textSize">24sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/mogu_text_primary</item>
     </style>
 
-    <style name="Mogu.Text.ScreenSubtitle">
+    <style name="Mogu.Text.ScreenSubtitle" parent="">
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/mogu_text_secondary</item>
     </style>
 
-    <style name="Mogu.Text.SectionTitle">
+    <style name="Mogu.Text.SectionTitle" parent="">
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/mogu_text_primary</item>
     </style>
 
-    <!-- 工具区卡片：图鉴首页的搜索 + 筛选在用 -->
-    <style name="Mogu.Card.Tool">
+    <!-- 大块容器卡：图鉴工具区、个人中心、识别页。18dp 圆角。 -->
+    <style name="Mogu.Card" parent="">
         <item name="cardBackgroundColor">@color/mogu_surface</item>
         <item name="cardCornerRadius">18dp</item>
         <item name="cardElevation">0dp</item>
@@ -29,12 +33,8 @@
         <item name="strokeWidth">1dp</item>
     </style>
 
-    <!-- 详情页信息卡片 -->
-    <style name="Mogu.Card.Info">
-        <item name="cardBackgroundColor">@color/mogu_surface</item>
+    <!-- 详情页信息卡、列表项卡。16dp 圆角，比大卡片收敛一档。 -->
+    <style name="Mogu.Card.Compact" parent="Mogu.Card">
         <item name="cardCornerRadius">16dp</item>
-        <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/mogu_divider</item>
-        <item name="strokeWidth">1dp</item>
     </style>
 </resources>
