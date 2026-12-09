@@ -11,6 +11,15 @@ interface IdentifyRecordDao {
     @Query("SELECT * FROM identify_record WHERE userId = :userId ORDER BY identifyTime DESC")
     fun observeByUser(userId: Long): Flow<List<IdentifyRecordEntity>>
 
+    @Query(
+        """
+        SELECT * FROM identify_record
+        WHERE userId = :userId AND favorite = 1
+        ORDER BY identifyTime DESC
+        """
+    )
+    fun observeFavorites(userId: Long): Flow<List<IdentifyRecordEntity>>
+
     @Query("SELECT * FROM identify_record WHERE recordId = :recordId AND userId = :userId LIMIT 1")
     suspend fun getByIdForUser(recordId: Long, userId: Long): IdentifyRecordEntity?
 

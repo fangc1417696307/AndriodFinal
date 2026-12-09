@@ -10,6 +10,9 @@ class RecordRepository(
     fun observeRecords(userId: Long): Flow<List<IdentifyRecordEntity>> =
         recordDao.observeByUser(userId)
 
+    fun observeFavorites(userId: Long): Flow<List<IdentifyRecordEntity>> =
+        recordDao.observeFavorites(userId)
+
     suspend fun getRecord(recordId: Long, userId: Long): IdentifyRecordEntity? =
         recordDao.getByIdForUser(recordId, userId)
 

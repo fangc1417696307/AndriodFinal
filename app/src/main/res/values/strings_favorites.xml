@@ -1,0 +1,7 @@
+<resources>
+    <string name="profile_favorites">我的收藏</string>
+    <string name="favorites_title">我的收藏</string>
+    <string name="favorites_subtitle">在识别记录中点亮星标即可收藏</string>
+    <string name="favorites_empty">还没有收藏的记录，去识别记录里点 ☆ 收藏吧</string>
+    <string name="favorites_removed">已取消收藏</string>
+</resources>
