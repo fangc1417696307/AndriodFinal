@@ -19,4 +19,7 @@ interface RegionDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<RegionEntity>)
+
+    @Query("DELETE FROM region")
+    suspend fun deleteAll()
 }

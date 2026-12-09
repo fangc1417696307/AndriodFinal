@@ -60,6 +60,11 @@ class WikiFragment : Fragment() {
         binding.chipEdible.setOnClickListener { viewModel.setEdibleType(1) }
         binding.chipToxic.setOnClickListener { viewModel.setEdibleType(2) }
 
+        // 每次进入图鉴页都尝试拉取服务器最新数据，失败时继续显示本地缓存。
+        viewLifecycleOwner.lifecycleScope.launch {
+            runCatching { viewModel.syncFromServer() }
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.mushrooms.collect { items ->

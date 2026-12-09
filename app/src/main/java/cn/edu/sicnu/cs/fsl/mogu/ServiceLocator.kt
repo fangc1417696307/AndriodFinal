@@ -24,10 +24,8 @@ object ServiceLocator {
     lateinit var settings: AppSettings
         private set
 
-    val authRepository: AuthRepository by lazy { AuthRepository(db.userDao(), session) }
-    val mushroomRepository: MushroomRepository by lazy {
-        MushroomRepository(db.mushroomDao(), db.categoryDao(), db.regionDao(), db.searchHistoryDao())
-    }
+    val authRepository: AuthRepository by lazy { AuthRepository(db.userDao(), session, settings) }
+    val mushroomRepository: MushroomRepository by lazy { MushroomRepository(db, settings) }
     val recordRepository: RecordRepository by lazy { RecordRepository(db.identifyRecordDao()) }
     val feedbackRepository: FeedbackRepository by lazy { FeedbackRepository(db.feedbackDao()) }
     val identifyRepository: IdentifyRepository by lazy {

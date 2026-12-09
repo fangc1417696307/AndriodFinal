@@ -8,6 +8,14 @@ import android.content.Context
 class AppSettings(context: Context) {
     private val prefs = context.getSharedPreferences("mogu_settings", Context.MODE_PRIVATE)
 
+    /** 管理端后端地址，真机填电脑的局域网地址，例如 http://192.168.1.5:3000 */
+    var serverUrl: String
+        get() = prefs.getString(
+            KEY_SERVER_URL,
+            cn.edu.sicnu.cs.fsl.mogu.data.remote.MoguClient.DEFAULT_SERVER_URL,
+        ).orEmpty()
+        set(value) = prefs.edit().putString(KEY_SERVER_URL, value.trim()).apply()
+
     var apiKey: String
         get() = prefs.getString(KEY_API_KEY, "").orEmpty()
         set(value) = prefs.edit().putString(KEY_API_KEY, value.trim()).apply()
@@ -47,6 +55,7 @@ class AppSettings(context: Context) {
     }
 
     private companion object {
+        const val KEY_SERVER_URL = "server_url"
         const val KEY_API_KEY = "deepseek_api_key"
         const val KEY_ONLINE = "use_online"
         const val KEY_REGION_CODE = "region_code"

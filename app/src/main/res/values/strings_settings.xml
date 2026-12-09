@@ -1,5 +1,8 @@
 <resources>
     <string name="settings_title">识别设置</string>
+    <string name="settings_server">服务器地址</string>
+    <string name="settings_server_hint">http://192.168.1.5:3000</string>
+    <string name="settings_server_hint_text">后端启动时控制台会打印手机访问地址；手机与电脑需连接同一 Wi-Fi。</string>
     <string name="settings_api_key">DeepSeek API Key</string>
     <string name="settings_api_key_hint">sk-…（只保存在本机，不会上传）</string>
     <string name="settings_api_key_save">保存</string>

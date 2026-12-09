@@ -29,6 +29,10 @@ class WikiViewModel : ViewModel() {
         edibleType.value = value
     }
 
+    suspend fun syncFromServer() {
+        ServiceLocator.mushroomRepository.syncFromServer()
+    }
+
     fun saveSearch() {
         val text = keyword.value
         if (text.isNotBlank()) {
