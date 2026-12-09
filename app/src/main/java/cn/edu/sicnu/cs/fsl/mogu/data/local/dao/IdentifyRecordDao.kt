@@ -12,6 +12,24 @@ interface IdentifyRecordDao {
     @Query("SELECT * FROM identify_record WHERE userId = :userId ORDER BY identifyTime DESC")
     fun observeByUser(userId: Long): Flow<List<IdentifyRecordEntity>>
 
+    /** favorite/edibleType 传 -1 表示不筛选；keyword 为空表示不搜索。 */
+    @Query(
+        """
+        SELECT * FROM identify_record
+        WHERE userId = :userId
+          AND (:favorite = -1 OR favorite = :favorite)
+          AND (:edibleType = -1 OR edibleType = :edibleType)
+          AND (:keyword = '' OR predictedName LIKE '%' || :keyword || '%')
+        ORDER BY identifyTime DESC
+        """,
+    )
+    fun observeFiltered(
+        userId: Long,
+        favorite: Int,
+        edibleType: Int,
+        keyword: String,
+    ): Flow<List<IdentifyRecordEntity>>
+
     @Query(
         """
         SELECT * FROM identify_record

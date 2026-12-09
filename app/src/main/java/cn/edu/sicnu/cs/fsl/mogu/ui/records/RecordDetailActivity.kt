@@ -8,6 +8,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import cn.edu.sicnu.cs.fsl.mogu.R
 import cn.edu.sicnu.cs.fsl.mogu.ServiceLocator
+import cn.edu.sicnu.cs.fsl.mogu.data.local.entity.IdentifyRecordEntity
 import cn.edu.sicnu.cs.fsl.mogu.data.remote.MoguClient
 import cn.edu.sicnu.cs.fsl.mogu.databinding.ActivityRecordDetailBinding
 import cn.edu.sicnu.cs.fsl.mogu.ui.wiki.MushroomDetailActivity
@@ -83,6 +84,39 @@ class RecordDetailActivity : AppCompatActivity() {
                             .putExtra(MushroomDetailActivity.EXTRA_MUSHROOM_ID, id),
                     )
                 }
+            }
+            bindRelated(record)
+        }
+    }
+
+    /** 展示服务端匹配到的关联品种，点击进入图鉴详情。 */
+    private fun bindRelated(record: IdentifyRecordEntity) {
+        val mushroomId = record.mushroomId
+        if (mushroomId == null) {
+            binding.tvRelatedTitle.isVisible = false
+            binding.cardRelated.isVisible = false
+            return
+        }
+        lifecycleScope.launch {
+            val mushroom = ServiceLocator.mushroomRepository.getCachedById(mushroomId)
+            if (mushroom == null) {
+                binding.tvRelatedTitle.isVisible = false
+                binding.cardRelated.isVisible = false
+                return@launch
+            }
+            binding.tvRelatedTitle.isVisible = true
+            binding.cardRelated.isVisible = true
+            binding.tvRelatedName.text = mushroom.name
+            Labels.applyEdibleTag(binding.tvRelatedTag, mushroom.edibleType)
+            binding.tvRelatedAdvice.text = mushroom.toxicityDesc?.takeIf { it.isNotBlank() }
+                ?: mushroom.edibleAdvice?.takeIf { it.isNotBlank() }
+                ?: "点击查看图鉴详情"
+            ImageLoader.load(binding.ivRelated, mushroom.coverImage)
+            binding.cardRelated.setOnClickListener {
+                startActivity(
+                    Intent(this@RecordDetailActivity, MushroomDetailActivity::class.java)
+                        .putExtra(MushroomDetailActivity.EXTRA_MUSHROOM_ID, mushroomId),
+                )
             }
         }
     }

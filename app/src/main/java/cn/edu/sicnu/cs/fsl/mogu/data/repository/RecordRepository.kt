@@ -23,6 +23,18 @@ class RecordRepository(
     fun observeRecords(userId: Long): Flow<List<IdentifyRecordEntity>> =
         recordDao.observeByUser(userId)
 
+    fun observeFiltered(
+        userId: Long,
+        onlyFavorite: Boolean,
+        edibleType: Int,
+        keyword: String,
+    ): Flow<List<IdentifyRecordEntity>> = recordDao.observeFiltered(
+        userId = userId,
+        favorite = if (onlyFavorite) 1 else -1,
+        edibleType = edibleType,
+        keyword = keyword.trim(),
+    )
+
     fun observeFavorites(userId: Long): Flow<List<IdentifyRecordEntity>> =
         recordDao.observeFavorites(userId)
 

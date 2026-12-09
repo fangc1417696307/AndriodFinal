@@ -72,6 +72,9 @@ class MushroomRepository(
         return mushroomDao.getById(id)
     }
 
+    /** 只读缓存，不增加浏览量（用于识别记录详情等非图鉴入口）。 */
+    suspend fun getCachedById(id: Int): MushroomEntity? = mushroomDao.getById(id)
+
     suspend fun getRelated(categoryCode: String, excludeId: Int): List<MushroomEntity> =
         mushroomDao.getRelated(categoryCode, excludeId)
 
