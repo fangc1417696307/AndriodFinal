@@ -178,14 +178,6 @@
                 android:text="@string/profile_change_password" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnFeedback"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/profile_feedback" />
-
-            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSettings"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
