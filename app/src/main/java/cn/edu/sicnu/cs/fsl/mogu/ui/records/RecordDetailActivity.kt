@@ -9,7 +9,6 @@ import androidx.lifecycle.lifecycleScope
 import cn.edu.sicnu.cs.fsl.mogu.R
 import cn.edu.sicnu.cs.fsl.mogu.ServiceLocator
 import cn.edu.sicnu.cs.fsl.mogu.databinding.ActivityRecordDetailBinding
-import cn.edu.sicnu.cs.fsl.mogu.ui.feedback.FeedbackActivity
 import cn.edu.sicnu.cs.fsl.mogu.ui.wiki.MushroomDetailActivity
 import cn.edu.sicnu.cs.fsl.mogu.ui.common.PredictionBinder
 import cn.edu.sicnu.cs.fsl.mogu.util.ImageLoader
@@ -36,12 +35,6 @@ class RecordDetailActivity : AppCompatActivity() {
         }
 
         binding.btnFavorite.setOnClickListener { toggleFavorite() }
-        binding.btnFeedback.setOnClickListener {
-            startActivity(
-                Intent(this, FeedbackActivity::class.java)
-                    .putExtra(FeedbackActivity.EXTRA_RECORD_ID, recordId),
-            )
-        }
         binding.btnDelete.setOnClickListener { confirmDelete() }
         load()
     }
@@ -58,7 +51,6 @@ class RecordDetailActivity : AppCompatActivity() {
             binding.tvName.text = record.predictedName
             Labels.applyEdibleTag(binding.tvTag, record.edibleType)
             binding.tvConfidence.text = "置信度：${Labels.confidencePercent(record.confidence)}%"
-            binding.tvReview.text = "审核状态：${Labels.reviewLabel(record.reviewStatus)}"
             binding.tvTime.text = "识别时间：${Labels.formatTime(record.identifyTime)}"
             binding.tvSource.text = "识别来源：${if (record.source == "deepseek") "DeepSeek" else "本地模拟"}"
             binding.btnFavorite.text = if (favorite == 1) "★ 已收藏" else "☆ 收藏"
