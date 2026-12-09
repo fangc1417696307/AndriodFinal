@@ -1,4 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 启动页主题：背景与首页背景同色（@color/mogu_bg），避免「白 → 绿 → 白」的闪烁。
+         windowSplashScreen* 用的是 core-splashscreen 的属性（不带 android: 前缀），
+         由库在 API 31+ 映射到系统属性、在 31 以下自行绘制兼容窗口。 -->
+    <style name="Theme.Mogu.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/mogu_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="windowSplashScreenAnimationDuration">300</item>
+        <item name="postSplashScreenTheme">@style/Theme.Mogu</item>
+    </style>
+
     <style name="Base.Theme.Mogu" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/mogu_green</item>
         <item name="colorOnPrimary">@color/white</item>
