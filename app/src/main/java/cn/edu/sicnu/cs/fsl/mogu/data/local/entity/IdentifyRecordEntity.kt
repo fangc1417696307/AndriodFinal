@@ -6,10 +6,15 @@ import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "identify_record",
-    indices = [Index(value = ["userId", "identifyTime"])],
+    indices = [
+        Index(value = ["userId", "identifyTime"]),
+        Index(value = ["remoteId"], unique = true),
+    ],
 )
 data class IdentifyRecordEntity(
     @PrimaryKey(autoGenerate = true) val recordId: Long = 0,
+    /** 服务端记录 ID；本地旧记录或离线记录为 null。 */
+    val remoteId: Long? = null,
     val userId: Long,
     /** 本地图片绝对路径；可能是 filesDir/identify 下的文件 */
     val imagePath: String? = null,

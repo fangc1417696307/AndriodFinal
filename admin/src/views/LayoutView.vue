@@ -11,6 +11,7 @@
         class="menu"
       >
         <el-menu-item index="/users">用户管理</el-menu-item>
+        <el-menu-item index="/records">识别记录审核</el-menu-item>
         <el-menu-item index="/mushrooms">图鉴管理</el-menu-item>
         <el-menu-item index="/categories">分类管理</el-menu-item>
         <el-menu-item index="/regions">地区管理</el-menu-item>

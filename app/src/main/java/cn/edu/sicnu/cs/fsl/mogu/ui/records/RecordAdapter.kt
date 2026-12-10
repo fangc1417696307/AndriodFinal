@@ -2,6 +2,7 @@ package cn.edu.sicnu.cs.fsl.mogu.ui.records
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -23,6 +24,12 @@ class RecordAdapter(
             binding.tvConfidence.text = "置信度 ${Labels.confidencePercent(item.confidence)}%"
             binding.tvFavorite.text = if (item.favorite == 1) "★" else "☆"
             Labels.applyEdibleTag(binding.tvTag, item.edibleType)
+            if (item.remoteId != null) {
+                binding.tvReview.isVisible = true
+                Labels.applyReviewTag(binding.tvReview, item.reviewStatus)
+            } else {
+                binding.tvReview.isVisible = false
+            }
             ImageLoader.load(binding.ivImage, item.imagePath)
             binding.root.setOnClickListener { onClick(item) }
             binding.tvFavorite.setOnClickListener { onFavorite(item) }

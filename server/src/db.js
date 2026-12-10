@@ -73,4 +73,24 @@ CREATE TABLE IF NOT EXISTS region (
   macro TEXT NOT NULL,
   cities_json TEXT NOT NULL DEFAULT '[]'
 );
+
+CREATE TABLE IF NOT EXISTS identify_record (
+  record_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  image_url TEXT,
+  mushroom_id INTEGER,
+  predicted_name TEXT NOT NULL,
+  edible_type INTEGER NOT NULL DEFAULT 3,
+  confidence REAL NOT NULL DEFAULT 0,
+  top3 TEXT NOT NULL DEFAULT '[]',
+  favorite INTEGER NOT NULL DEFAULT 0,
+  review_status INTEGER NOT NULL DEFAULT 0,
+  review_remark TEXT,
+  reviewer_id INTEGER,
+  review_time INTEGER,
+  identify_time INTEGER NOT NULL,
+  source TEXT NOT NULL DEFAULT 'deepseek'
+);
+CREATE INDEX IF NOT EXISTS idx_record_user_time ON identify_record(user_id, identify_time DESC);
+CREATE INDEX IF NOT EXISTS idx_record_review ON identify_record(review_status);
 `);

@@ -32,8 +32,9 @@ object MoguClient {
                 }
                 val client = OkHttpClient.Builder()
                     .connectTimeout(6, TimeUnit.SECONDS)
-                    .readTimeout(20, TimeUnit.SECONDS)
-                    .writeTimeout(20, TimeUnit.SECONDS)
+                    // 服务端识别要等 DeepSeek 视觉推理，读超时需明显大于服务端 60s 超时
+                    .readTimeout(75, TimeUnit.SECONDS)
+                    .writeTimeout(30, TimeUnit.SECONDS)
                     .addInterceptor(logging)
                     .build()
                 cachedApi = Retrofit.Builder()

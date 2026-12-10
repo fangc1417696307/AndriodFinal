@@ -1,6 +1,7 @@
 package cn.edu.sicnu.cs.fsl.mogu.data.remote.dto
 
 import cn.edu.sicnu.cs.fsl.mogu.data.local.entity.CategoryEntity
+import cn.edu.sicnu.cs.fsl.mogu.data.local.entity.IdentifyRecordEntity
 import cn.edu.sicnu.cs.fsl.mogu.data.local.entity.MushroomEntity
 import cn.edu.sicnu.cs.fsl.mogu.data.local.entity.RegionEntity
 import cn.edu.sicnu.cs.fsl.mogu.data.local.entity.UserEntity
@@ -95,6 +96,74 @@ data class SyncResponse(
     val categories: List<CategoryDto>,
     val regions: List<RegionDto>,
     val mushroomRegions: List<MushroomRegionDto>,
+)
+
+/** 服务端识别记录。top3 字段是 JSON 字符串，与本地 Room 保持一致。 */
+data class RecordDto(
+    val recordId: Long,
+    val imageUrl: String?,
+    val mushroomId: Int?,
+    val predictedName: String,
+    val edibleType: Int,
+    val confidence: Double,
+    val top3: String = "[]",
+    val favorite: Int = 0,
+    val reviewStatus: Int = 0,
+    val reviewRemark: String? = null,
+    val reviewTime: Long? = null,
+    val identifyTime: Long,
+    val source: String = "deepseek",
+    val mushroom: RecordMushroomDto? = null,
+)
+
+data class RecordMushroomDto(
+    val mushroomId: Int,
+    val name: String,
+    val edibleType: Int,
+    val coverImage: String?,
+    val toxicityDesc: String?,
+    val edibleAdvice: String?,
+)
+
+data class IdentifyResponse(
+    val record: RecordDto,
+    val warning: String? = null,
+)
+
+data class RecordsResponse(
+    val items: List<RecordDto>,
+    val total: Int,
+    val page: Int,
+    val size: Int,
+)
+
+data class FavoriteRequest(
+    val favorite: Int,
+)
+
+data class FavoriteResponse(
+    val favorite: Int,
+)
+
+data class RecordDetailResponse(
+    val record: RecordDto,
+)
+
+fun RecordDto.toEntity(userId: Long, localId: Long = 0): IdentifyRecordEntity = IdentifyRecordEntity(
+    recordId = localId,
+    remoteId = recordId,
+    userId = userId,
+    imagePath = imageUrl,
+    predictedName = predictedName,
+    mushroomId = mushroomId,
+    edibleType = edibleType,
+    confidence = confidence,
+    top3Json = top3,
+    favorite = favorite,
+    reviewStatus = reviewStatus,
+    reviewRemark = reviewRemark,
+    identifyTime = identifyTime,
+    source = source,
 )
 
 data class ErrorBody(

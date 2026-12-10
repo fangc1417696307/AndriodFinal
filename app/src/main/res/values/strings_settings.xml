@@ -11,6 +11,7 @@
     <string name="settings_mode_offline">本地模拟</string>
     <string name="settings_mode_hint">在线识别失败或未配置 Key 时，会自动使用本地模拟。</string>
     <string name="settings_saved">设置已保存</string>
+    <string name="settings_server_only_hint">识别由服务器完成，无需在手机上填写 DeepSeek API Key。修改服务器地址后，请重新登录以同步识别记录。</string>
     <string name="settings_key_missing">未配置 API Key，将使用本地模拟识别</string>
     <string name="settings_model">模型：deepseek-flash</string>
 </resources>

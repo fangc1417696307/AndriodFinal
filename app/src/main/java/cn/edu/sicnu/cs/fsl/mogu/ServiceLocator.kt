@@ -2,7 +2,6 @@ package cn.edu.sicnu.cs.fsl.mogu
 
 import android.content.Context
 import cn.edu.sicnu.cs.fsl.mogu.data.local.MoguDatabase
-import cn.edu.sicnu.cs.fsl.mogu.data.remote.DeepSeekClient
 import cn.edu.sicnu.cs.fsl.mogu.data.repository.AuthRepository
 import cn.edu.sicnu.cs.fsl.mogu.data.repository.FeedbackRepository
 import cn.edu.sicnu.cs.fsl.mogu.data.repository.IdentifyRepository
@@ -26,10 +25,12 @@ object ServiceLocator {
 
     val authRepository: AuthRepository by lazy { AuthRepository(db.userDao(), session, settings) }
     val mushroomRepository: MushroomRepository by lazy { MushroomRepository(db, settings) }
-    val recordRepository: RecordRepository by lazy { RecordRepository(db.identifyRecordDao()) }
+    val recordRepository: RecordRepository by lazy {
+        RecordRepository(db.identifyRecordDao(), settings, session)
+    }
     val feedbackRepository: FeedbackRepository by lazy { FeedbackRepository(db.feedbackDao()) }
     val identifyRepository: IdentifyRepository by lazy {
-        IdentifyRepository(appContext, db, settings, DeepSeekClient.create())
+        IdentifyRepository(db, settings, session)
     }
 
     fun init(context: Context) {

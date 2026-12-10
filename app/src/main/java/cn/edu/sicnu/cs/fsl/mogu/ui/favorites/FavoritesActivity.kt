@@ -60,6 +60,11 @@ class FavoritesActivity : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
+            // 先从服务端同步记录，断网时继续展示本地缓存。
+            ServiceLocator.recordRepository.syncFromServer(ServiceLocator.session.userId)
+        }
+
+        lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 ServiceLocator.session.userIdFlow
                     .flatMapLatest { userId ->
