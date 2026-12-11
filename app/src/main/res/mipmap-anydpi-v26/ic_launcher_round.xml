@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- =====================================================================
+     文件：mipmap-anydpi-v26/ic_launcher_round.xml
+     功能：圆形桌面图标（部分启动器会优先取这个）
+     内容与 ic_launcher.xml 完全一致：同样是自适应图标的三层，
+           区别只在文件名——系统按 roundIcon 属性去找圆形版本。
+     详见 ic_launcher.xml 里的分层说明。
+     ===================================================================== -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_background" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />

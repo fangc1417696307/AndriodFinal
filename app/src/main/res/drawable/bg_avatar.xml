@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- =====================================================================
+     文件：drawable/bg_avatar.xml
+     功能：一个浅绿色的圆形底，作为登录页蘑菇图标 / 个人中心头像的背板
+     说明：颜色取 @color/mogu_green_light，深色模式下这个色值会自动变成深绿，
+           所以圆底也会跟着主题变暗，不需要单独做夜间图。
+     ===================================================================== -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
     <solid android:color="@color/mogu_green_light" />
 </shape>

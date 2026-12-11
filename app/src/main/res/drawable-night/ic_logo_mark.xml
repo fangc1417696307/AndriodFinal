@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 夜间版本：头像圆底是 @color/mogu_green_light 的夜间值 (#1E2E22)，
-     深绿蘑菇会糊掉，改用提亮的绿。 -->
+<!-- =====================================================================
+     文件：drawable-night/ic_logo_mark.xml
+     功能：蘑菇品牌标记的「夜间版」，系统开启深色模式时自动替换
+     原理：drawable-night 是资源限定符，系统 uiMode=night 时优先加载这里，
+           布局里写的 @drawable/ic_logo_mark 一个字都不用改，图就换了
+     为什么换颜色：
+       白天是「浅绿圆底 + 深绿蘑菇」；
+       夜间圆底变成 #1E2E22（很深的绿），深绿蘑菇会糊掉，
+       所以把菌盖提亮成 #A5DDB0。
+     ===================================================================== -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"

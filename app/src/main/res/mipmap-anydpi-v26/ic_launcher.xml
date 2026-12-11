@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- =====================================================================
+     文件：mipmap-anydpi-v26/ic_launcher.xml
+     功能：桌面应用图标（Android 8.0 及以上的「自适应图标」）
+     为什么要分三层：
+       Android 8.0 之后，图标不再是一张方图，桌面会把图标裁成圆形、方形、
+       水滴形等不同形状，并且对背景和前景做分开的缩放/视差动画。
+       所以必须把「底色」和「图形」拆成两层交给系统去组合。
+     三层含义：
+       background = 底色（深绿渐变），会铺满整个裁切区域
+       foreground = 图形（蘑菇剪影），必须画在中间的安全区里，
+                    否则被裁成圆形时图形的边缘会被切掉
+       monochrome = Android 13 主题图标的单色版本，系统会取它的形状
+                    用壁纸主题色重新上色（必须是单色，不能是彩色图）
+     旧系统兜底：Android 8.0 以下读不了这个文件，会去用 mipmap-*dpi/ 下的
+                 webp 位图（48/72/96/144/192 五套密度）
+     ===================================================================== -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 底色层：深绿渐变，对应 drawable/ic_launcher_background.xml -->
     <background android:drawable="@drawable/ic_launcher_background" />
+    <!-- 图形层：米白色蘑菇剪影，对应 drawable/ic_launcher_foreground.xml -->
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <!-- 单色层：给 Android 13 主题图标用，对应 drawable/ic_launcher_monochrome.xml -->
     <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>

@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- =====================================================================
+     文件：activity_login.xml
+     功能：登录页界面（App 第一个业务页面）
+     结构：蘑菇品牌图标 → 标题/副标题 → 用户名 → 密码 → 登录按钮
+           → 注册入口 → 游客入口 → 演示账号 → 服务器地址
+     说明：fitsSystemWindows="true" 让内容避开状态栏，否则标题会顶到时间下面
+     ===================================================================== -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -16,6 +23,10 @@
         android:paddingTop="72dp"
         android:paddingBottom="32dp">
 
+        <!-- 登录页顶部的品牌图标：
+             bg_avatar   = 背后的浅绿色圆形底
+             ic_logo_mark = 绿色的蘑菇图形（另有一套夜间版，深色模式自动切换）
+             padding 20dp = 让蘑菇和圆边留出呼吸空间，不要顶满 -->
         <ImageView
             android:layout_width="96dp"
             android:layout_height="96dp"
