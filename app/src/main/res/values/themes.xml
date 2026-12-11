@@ -1,7 +1,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- 启动页主题：背景与首页背景同色（@color/mogu_bg），避免「白 → 绿 → 白」的闪烁。
-         windowSplashScreen* 用的是 core-splashscreen 的属性（不带 android: 前缀），
-         由库在 API 31+ 映射到系统属性、在 31 以下自行绘制兼容窗口。 -->
+    <!-- =================================================================
+         文件：values/themes.xml
+         功能：应用的「主题」定义（浅色），决定全局配色和启动页
+         结构：
+           1) Theme.Mogu.Splash —— 启动页主题（只给 MainActivity 用）
+           2) Base.Theme.Mogu  —— 真正的主体主题，继承 Material 3
+           3) Theme.Mogu       —— 空壳，继承 Base（Google 模板的写法，
+                                  方便以后单独覆盖某个版本的主题）
+           4) Mogu.BottomNav.ActiveIndicator —— 底部导航选中胶囊的样式
+         ================================================================= -->
+
+    <!-- 【启动页主题】
+         windowSplashScreenBackground 背景色取的是首页背景色 @color/mogu_bg，
+         两者必须一致，否则冷启动会看到「白 → 绿 → 白」的闪烁。
+         postSplashScreenTheme 表示闪屏结束后切回哪个主题（就是下面的 Theme.Mogu）。
+         这些属性不带 android: 前缀，由 core-splashscreen 库负责在不同版本上映射：
+         Android 12+ 映射给系统，12 以下库自己画一个兼容窗口。 -->
     <style name="Theme.Mogu.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/mogu_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
@@ -9,20 +23,31 @@
         <item name="postSplashScreenTheme">@style/Theme.Mogu</item>
     </style>
 
+    <!-- 【主体主题】继承 Material 3 的 DayNight 主题（自带深色支持），
+         下面这些 item 是把 Material 的「语义色位」映射到我们自己的品牌色板，
+         这样按钮、输入框、卡片会自动用上绿色系，不用每个控件单独设置。 -->
     <style name="Base.Theme.Mogu" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 主色：按钮、选中态、链接 -->
         <item name="colorPrimary">@color/mogu_green</item>
+        <!-- 主色上的文字颜色（浅色底上写白字） -->
         <item name="colorOnPrimary">@color/white</item>
+        <!-- 主色的浅色容器：标签背景、头像底 -->
         <item name="colorPrimaryContainer">@color/mogu_green_light</item>
         <item name="colorOnPrimaryContainer">@color/mogu_green_dark</item>
+        <!-- 次要色：提醒、待审核 -->
         <item name="colorSecondary">@color/mogu_amber</item>
         <item name="colorOnSecondary">@color/mogu_text_primary</item>
         <item name="colorSecondaryContainer">@color/mogu_green_light</item>
         <item name="colorOnSecondaryContainer">@color/mogu_green_dark</item>
+        <!-- 卡片和浮层的背景色 -->
         <item name="colorSurface">@color/mogu_surface</item>
         <item name="colorOnSurface">@color/mogu_text_primary</item>
+        <!-- 页面背景 -->
         <item name="android:colorBackground">@color/mogu_bg</item>
+        <!-- 状态栏 / 导航栏颜色，和页面同色，视觉上更整体 -->
         <item name="android:statusBarColor">@color/mogu_bg</item>
         <item name="android:navigationBarColor">@color/mogu_surface</item>
+        <!-- 浅色背景下状态栏图标用深色（true = 深色图标） -->
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
@@ -30,8 +55,10 @@
 
     <style name="Theme.Mogu" parent="Base.Theme.Mogu" />
 
-    <!-- 选中胶囊单独定色：M3 默认取 colorSecondaryContainer，
-         与导航栏的仰角染色几乎同色，浅色下基本看不见。 -->
+    <!-- 【底部导航选中胶囊】
+         Material 3 默认取 colorSecondaryContainer(#E8F5E9)，
+         而导航栏因为 elevation 被渲染成 #EDF4EE，两者几乎同色，选中态看不见，
+         所以这里单独指定一个更实的绿。深色下的值在 values-night/colors.xml 里覆盖。 -->
     <style name="Mogu.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/mogu_nav_indicator</item>
     </style>

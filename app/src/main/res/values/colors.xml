@@ -1,23 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- =====================================================================
+     文件：values/colors.xml
+     功能：全应用统一的色板（浅色模式）
+     用法：所有布局和主题都只引用这里的 @color/xxx，不写死颜色值。
+           好处是深色模式只需要在 values-night/colors.xml 里覆盖同名色值，
+           二十个布局文件一行都不用改。
+     约定：
+       mogu_green*  品牌绿（主色 / 深 / 浅容器）
+       mogu_amber*  琥珀黄（提醒、待审核）
+       mogu_red*    红色（有毒、危险、错误）
+       mogu_bg      页面背景
+       mogu_surface 卡片/浮层背景
+       mogu_text_*  主/次文字
+       mogu_divider 分割线、卡片描边
+     ===================================================================== -->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <!-- 品牌绿：主色，图标、按钮、链接都用它 -->
     <color name="mogu_green">#FF2E7D32</color>
     <color name="mogu_green_dark">#FF1B5E20</color>
     <color name="mogu_green_light">#FFE8F5E9</color>
+
+    <!-- 提醒色：待审核、「仅供参考」提示条 -->
     <color name="mogu_amber">#FFF9A825</color>
     <color name="mogu_amber_light">#FFFFF8E1</color>
+
+    <!-- 危险色：有毒标签、退出登录 -->
     <color name="mogu_red">#FFC62828</color>
     <color name="mogu_red_light">#FFFDECEA</color>
+
+    <!-- 页面底色与卡片底色（浅色下卡片是纯白，比背景亮一档） -->
     <color name="mogu_bg">#FFF6F7F4</color>
     <color name="mogu_surface">#FFFFFFFF</color>
+
+    <!-- 文字：主文字接近深墨绿而不是纯黑，和品牌色更协调 -->
     <color name="mogu_text_primary">#FF1F2A22</color>
     <color name="mogu_text_secondary">#FF6B726C</color>
+
     <color name="mogu_divider">#FFE3E7E2</color>
     <color name="mogu_placeholder">#FFEDEFEC</color>
 
-    <!-- 底部导航选中胶囊。默认用 colorSecondaryContainer(#E8F5E9)，
-         而导航栏本身被 M3 仰角染色成 #EDF4EE，两者几乎同色，胶囊看不出来。 -->
+    <!-- 底部导航选中胶囊。默认取 colorSecondaryContainer(#E8F5E9)，
+         而导航栏本身被 Material3 的仰角染色成 #EDF4EE，两者几乎同色，
+         选中态看不出来，所以单独定一个更实的绿。 -->
     <color name="mogu_nav_indicator">#FFCBE7CF</color>
 </resources>

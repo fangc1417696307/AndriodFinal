@@ -15,8 +15,11 @@ class MoguApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // 跟随系统深色模式。原先是硬编码 MODE_NIGHT_NO，
-        // 导致 values-night 里的配色永远不会被加载（暗色一直是坏的）。
+        // 【深色模式开关】
+        // 这一行决定 App 跟不跟随系统的深色设置。
+        // 原来写的是 MODE_NIGHT_NO（强制浅色），所以不管手机怎么设置，
+        // values-night 里的夜间配色永远不会被加载，App 一直是浅色。
+        // 改成 FOLLOW_SYSTEM 后：系统切深色 → App 自动加载 values-night 的资源。
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         ServiceLocator.init(this)
         // 先用内置种子保证离线可用，再在后台从服务器同步最新图鉴。

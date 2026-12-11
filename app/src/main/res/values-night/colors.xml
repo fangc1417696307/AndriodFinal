@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 夜间色板：布局里写的是 @color/mogu_*，这里覆盖同名色值即可整体切暗，
-     不需要改任何 layout 或 Kotlin（这也是本轮暗色修复零改动风险的原因）。 -->
+<!-- =====================================================================
+     文件：values-night/colors.xml
+     功能：深色模式的整套色板（系统开深色时自动生效）
+     原理：values-night 是资源限定符目录。系统把配置里的 uiMode 置为 night，
+           资源系统就优先取这里的同名色值；布局里写的 @color/mogu_bg 不变，
+           但实际取到的颜色会换成本文件里的值。
+     设计原则：
+       1. 不是简单反色，背景用带绿的深灰（#101410），避免纯黑的割裂感；
+       2. 品牌绿要提亮（#2E7D32 → #8BD79A），深绿放在深背景上根本看不清；
+       3. 容器的「浅绿」在夜间要变「深绿」（#E8F5E9 → #1E2E22）；
+       4. 文字用偏暖的浅灰绿（#E4EAE2），对比度约 13:1，满足可读性。
+     ===================================================================== -->
 <resources>
     <!-- 品牌绿在深色下提亮，否则 #2E7D32 放在 #101410 上几乎看不见 -->
     <color name="mogu_green">#FF8BD79A</color>
@@ -13,6 +23,7 @@
     <color name="mogu_red">#FFFFB4AB</color>
     <color name="mogu_red_light">#FF3A1D1B</color>
 
+    <!-- 背景比卡片更暗，卡片才显得「浮」起来 -->
     <color name="mogu_bg">#FF101410</color>
     <color name="mogu_surface">#FF1A1F1A</color>
     <color name="mogu_text_primary">#FFE4EAE2</color>
